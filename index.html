@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eradatum | Biblical Chronology & Ancient History</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Lora (classic serif for headings) & Inter (clean UI/body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#0D1B2A',
+            navyLight: '#162A40',
+            gold: '#B8924A',
+            goldLight: '#D8B979',
+            parchment: '#F6F2E9',
+            parchmentDark: '#EBE4D5',
+            ink: '#1E2226',
+            inkMuted: '#4A525A',
+            cardBorder: '#DCD4C5'
+          },
+          fontFamily: {
+            serif: ['Lora', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Base reading comfort & smooth transitions */
+    body {
+      background-color: #F6F2E9;
+      color: #1E2226;
+      font-family: 'Inter', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4, .font-serif {
+      font-family: 'Lora', Georgia, serif;
+    }
+    /* Article dynamic font sizing classes */
+    .article-size-sm { font-size: 0.95rem; line-height: 1.72; }
+    .article-size-md { font-size: 1.08rem; line-height: 1.8; }
+    .article-size-lg { font-size: 1.24rem; line-height: 1.85; }
+    /* Lightbox smooth zoom */
+    #lightbox-svg-wrap {
+      transition: transform 0.2s ease-out;
+      transform-origin: center center;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-parchment text-ink selection:bg-gold/25">
+
+  <!-- ===================== HEADER & NAVIGATION ===================== -->
+  <header class="bg-navy text-parchment sticky top-0 z-40 border-b border-gold/25 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand Logo -->
+        <button onclick="navigateTo('research')" class="flex items-center gap-2.5 text-left group focus:outline-none">
+          <span class="w-8 h-8 rounded-full border border-gold/60 flex items-center justify-center bg-navyLight text-gold font-serif font-bold text-sm group-hover:border-goldLight transition">
+            E
+          </span>
+          <div>
+            <span class="block font-serif text-lg tracking-wider font-semibold text-goldLight leading-none">ERADATUM</span>
+            <span id="brand-sub" class="block text-[10px] tracking-widest uppercase text-parchment/70 mt-0.5">Библейская хронология</span>
+          </div>
+        </button>
+
+        <!-- Desktop Navigation (6 sections) -->
+        <nav class="hidden lg:flex items-center gap-1" id="desktop-nav">
+          <!-- Populated by JS -->
+        </nav>
+
+        <!-- Right Controls: Language Switcher + Mobile Menu Button -->
+        <div class="flex items-center gap-3">
+          <!-- EN / RU Switcher -->
+          <div class="inline-flex rounded-lg border border-gold/40 bg-navyLight p-0.5 text-xs font-semibold" role="group" aria-label="Language switcher">
+            <button id="btn-lang-en" onclick="setLanguage('en')" class="px-2.5 py-1 rounded-md transition">EN</button>
+            <button id="btn-lang-ru" onclick="setLanguage('ru')" class="px-2.5 py-1 rounded-md transition">RU</button>
+          </div>
+
+          <!-- Mobile Hamburger -->
+          <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-lg text-parchment/85 hover:text-goldLight hover:bg-navyLight focus:outline-none" aria-label="Menu">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-nav-panel" class="hidden lg:hidden bg-navyLight border-t border-gold/20 px-4 py-3 space-y-1">
+      <!-- Populated by JS -->
+    </div>
+  </header>
+
+  <!-- ===================== MAIN CONTENT CONTAINER ===================== -->
+  <main id="app-main" class="flex-1">
+    <!-- Dynamic view injected by JS -->
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="bg-navy text-parchment/80 border-t border-gold/25 mt-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div>
+          <div class="font-serif text-lg tracking-wider font-semibold text-goldLight">ERADATUM</div>
+          <p id="footer-tagline" class="text-sm text-parchment/70 mt-1 max-w-md"></p>
+        </div>
+        <div class="flex flex-wrap items-center gap-4 text-sm">
+          <a id="footer-tg" href="https://t.me/eradatum_ru" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-lg bg-navyLight border border-gold/30 hover:border-goldLight text-parchment transition">Telegram</a>
+          <a id="footer-yt" href="https://youtube.com/@eradatum_ru" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-lg bg-navyLight border border-gold/30 hover:border-goldLight text-parchment transition">YouTube</a>
+          <button id="footer-support-btn" onclick="navigateTo('support')" class="px-3.5 py-2 rounded-lg bg-gold text-navy font-semibold hover:bg-goldLight transition"></button>
+        </div>
+      </div>
+      <div class="border-t border-parchment/10 mt-8 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-parchment/55">
+        <span id="footer-copy">© Eradatum · eradatum.com/ru</span>
+        <span id="footer-note"></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== INFOGRAPHIC LIGHTBOX MODAL ===================== -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-navy/95 backdrop-blur-sm flex flex-col">
+    <!-- Lightbox Top Bar -->
+    <div class="flex items-center justify-between px-4 sm:px-6 py-3 border-b border-gold/25 bg-navy text-parchment">
+      <span id="lightbox-title" class="font-serif text-sm sm:text-base text-goldLight truncate pr-4"></span>
+      <div class="flex items-center gap-2 shrink-0">
+        <button onclick="zoomLightbox(-0.2)" class="px-3 py-1.5 rounded-lg bg-navyLight border border-gold/30 hover:border-goldLight text-sm font-semibold" title="Zoom out">−</button>
+        <button onclick="resetLightboxZoom()" class="px-3 py-1.5 rounded-lg bg-navyLight border border-gold/30 hover:border-goldLight text-xs font-medium">100%</button>
+        <button onclick="zoomLightbox(0.2)" class="px-3 py-1.5 rounded-lg bg-navyLight border border-gold/30 hover:border-goldLight text-sm font-semibold" title="Zoom in">+</button>
+        <button onclick="closeLightbox()" class="ml-2 px-3.5 py-1.5 rounded-lg bg-gold text-navy font-semibold text-sm hover:bg-goldLight transition" id="lightbox-close-btn">Закрыть</button>
+      </div>
+    </div>
+    <!-- Scrollable Zoomable Canvas -->
+    <div class="flex-1 overflow-auto flex items-center justify-center p-4 sm:p-8" onclick="if(event.target === this) closeLightbox()">
+      <div id="lightbox-svg-wrap" class="bg-white rounded-xl border border-cardBorder shadow-2xl p-3 sm:p-6 max-w-5xl w-full">
+        <!-- SVG injected here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== APPLICATION SCRIPT ===================== -->
+  <script>
+    // Application State
+    let currentLang = 'ru';
+    let currentView = 'research'; // 'research' | 'article-jotham' | 'method' | 'guides' | 'support' | 'corrections' | 'about'
+    let articleFontSize = 'md';   // 'sm' | 'md' | 'lg'
+    let lightboxScale = 1;
+
+    // Bilingual Content Dictionary
+    const I18N = {
+      en: {
+        brandSub: 'Biblical Chronology',
+        nav: [
+          { id: 'research', label: 'Research' },
+          { id: 'method', label: 'Method & Sources' },
+          { id: 'guides', label: 'Guides' },
+          { id: 'support', label: 'Support' },
+          { id: 'corrections', label: 'Corrections' },
+          { id: 'about', label: 'About' }
+        ],
+        heroSub: 'BIBLICAL CHRONOLOGY · ANCIENT HISTORY · SOURCE ANALYSIS',
+        heroTags: 'Ancient Texts · Astronomical Dating · Calendars · Prophecy',
+        methodBannerTitle: 'Strict Separation of Evidence',
+        methodBannerText: 'Every study separates direct biblical text, astronomical and calendar calculations, scholarly hypotheses, and open questions—explicitly stating the level of certainty.',
+        latestHeading: 'Featured Research',
+        readArticle: 'Read full analysis →',
+        jothamCard: {
+          tag: 'Kings of Judah & Israel · 8th Century BCE',
+          title: 'Jotham of Judah Reigned 16 Years — So Where Does His 20th Year Come From?',
+          excerpt: '2 Kings 15:33 assigns Jotham 16 years, yet 15:30 dates Pekah’s death to “the twentieth year of Jotham”. Two speakers test the arithmetic, Rodger Young’s dates, Assyrian inscriptions, and what remains unsolved.',
+          meta: 'Dialogue format · Interactive Chart · 8 min read'
+        },
+        // Article UI
+        backToResearch: '← Back to Research',
+        fontSizeLabel: 'Text size:',
+        videoTitle: 'Video Breakdown (YouTube)',
+        videoDesc: 'When the English YouTube episode is published on @eradatum, the embedded player will appear right here so readers can watch or read.',
+        zoomHint: 'Click chart to expand & zoom',
+        lightboxClose: 'Close',
+        discussTitle: 'Questions & Discussion',
+        discussText: 'To keep articles clean and free of spam, discussions take place in our Telegram channel.',
+        discussBtn: 'Discuss in Telegram (@eradatum)',
+        tgUrl: 'https://t.me/eradatum',
+        ytUrl: 'https://youtube.com/@eradatum',
+        footerTagline: 'Independent research in biblical chronology, ancient calendars, and primary sources.',
+        footerSupport: 'Support Project',
+        footerCopy: '© Eradatum · eradatum.com',
+        footerNote: 'All rights reserved for original text & charts.',
+        // Sections
+        methodPage: {
+          title: 'Method & Sources',
+          intro: 'Chronological studies often blur the line between what an ancient text actually states and what a modern scholar reconstructs. Eradatum enforces a strict four-tier separation.',
+          tiers: [
+            { name: '1. Direct Biblical Text', desc: 'Exact regnal numbers, synchronisms, months, and days as preserved in the Hebrew Masoretic text and ancient witnesses (Septuagint, Old Latin).' },
+            { name: '2. External Primary Sources', desc: 'Babylonian chronicles (e.g., BM 21901, BM 21946), Assyrian royal inscriptions (RINAP), astronomical diaries (LBAT), and Parker–Dubberstein tables.' },
+            { name: '3. Calendar & Mathematical Models', desc: 'Explicitly flagged assumptions such as spring (1 Nisan) vs. autumn (1 Tishri) regnal years, accession vs. non-accession counting, and co-regencies.' },
+            { name: '4. Certainty Levels & Open Questions', desc: 'Every conclusion is labeled as Proven, Highly Probable, Probable / Working Version, or Unresolved.' }
+          ]
+        },
+        guidesPage: {
+          title: 'PDF Study Guides',
+          intro: 'Compact, high-resolution PDF guides (15–40 pages) with printable chronological charts, source tables, and step-by-step verification exercises. Distributed securely via Gumroad.',
+          items: [
+            { badge: 'Upcoming · Free Sample ($0)', title: 'Two Calendars, One Day: Spring vs. Autumn Reckoning', desc: 'How a single historical date produces two different regnal year numbers without any scribal error.' },
+            { badge: 'Upcoming · Full Guide ($19–$29)', title: 'King Jotham & the 8th-Century Synchronisms', desc: 'Expanded edition of the Jotham study with full manuscript comparisons, Assyrian texts, and high-res charts.' }
+          ],
+          cta: 'Store launching soon on Gumroad'
+        },
+        supportPage: {
+          title: 'Support Independent Research',
+          intro: 'Eradatum is an independent, ad-free research project. There are no pop-ups, sponsors, or paywalled comment sections.',
+          cardTitle: 'Voluntary Contributions (Ko-fi)',
+          cardText: 'If these chronological breakdowns and charts are useful to your study, you can support future research and new vector diagrams with a one-time contribution.',
+          btn: 'Support via Ko-fi (Placeholder)'
+        },
+        correctionsPage: {
+          title: 'Corrections & Errata Log',
+          intro: 'Transparency requires documenting every factual correction, source update, or chart revision publicly.',
+          empty: 'No published errata yet. All revisions to articles and chronological charts will be logged here with dates.'
+        },
+        aboutPage: {
+          title: 'About Eradatum',
+          p1: 'Eradatum is a bilingual (English & Russian) independent research initiative dedicated to biblical chronology, ancient Near Eastern history, and primary source verification.',
+          consultTitle: 'Individual Paid Video Consultations',
+          consultText: 'For researchers, educators, or pastors who need a dedicated walkthrough of a specific chronological problem or source table, private paid video consultations will be available by request.',
+          contactTitle: 'One-Way Contact Policy (Errors & Business Only)',
+          contactText: 'To preserve time for deep research, personal email Q&A and free individual tutoring are not offered. Please use the contact address strictly for reporting factual errors/typos (for the Corrections log) or business/consultation inquiries. Every factual report is read and verified, though personal replies are not guaranteed.'
+        }
+      },
+      ru: {
+        brandSub: 'Библейская хронология',
+        nav: [
+          { id: 'research', label: 'Исследования' },
+          { id: 'method', label: 'Метод и источники' },
+          { id: 'guides', label: 'Пособия' },
+          { id: 'support', label: 'Поддержка' },
+          { id: 'corrections', label: 'Исправления' },
+          { id: 'about', label: 'О проекте' }
+        ],
+        heroSub: 'БИБЛЕЙСКАЯ ХРОНОЛОГИЯ · ДРЕВНЯЯ ИСТОРИЯ · АНАЛИЗ ИСТОЧНИКОВ',
+        heroTags: 'Древние тексты · Астрономическая датировка · Календари · Пророчества',
+        methodBannerTitle: 'Строгое разделение данных',
+        methodBannerText: 'В каждом исследовании отдельно показаны прямой библейский текст, календарные и астрономические расчёты, гипотезы исследователей и нерешённые вопросы — с явной оценкой степени уверенности.',
+        latestHeading: 'Ключевые исследования',
+        readArticle: 'Читать полный разбор →',
+        jothamCard: {
+          tag: 'Цари Иудеи и Израиля · VIII век до н. э.',
+          title: 'Иоафам, царь Иудеи: правил 16 лет — откуда у него 20-й год?',
+          excerpt: '4 Цар. 15:33 отводит Иоафаму 16 лет правления, но тремя стихами раньше гибель Факея отнесена к «двадцатому году Иоафама». В диалоге проверяются арифметика, даты Роджера Янга, ассирийские надписи и слабые места схемы.',
+          meta: 'Диалог · Интерактивная схема · 8 мин чтения'
+        },
+        // Article UI
+        backToResearch: '← Ко всем исследованиям',
+        fontSizeLabel: 'Размер текста:',
+        videoTitle: 'Видеоразбор (YouTube)',
+        videoDesc: 'Когда выйдет ролик на русском канале @eradatum_ru, здесь будет встроен плеер YouTube — читатель сможет выбрать между видео и текстом.',
+        zoomHint: 'Нажмите на схему, чтобы увеличить на весь экран',
+        lightboxClose: 'Закрыть',
+        discussTitle: 'Вопросы и обсуждение',
+        discussText: 'Чтобы статьи оставались чистыми и без спама, обсуждение материалов проходит в нашем Telegram-канале.',
+        discussBtn: 'Обсудить в Telegram (@eradatum_ru)',
+        tgUrl: 'https://t.me/eradatum_ru',
+        ytUrl: 'https://youtube.com/@eradatum_ru',
+        footerTagline: 'Независимые исследования библейской хронологии, древних календарей и первоисточников.',
+        footerSupport: 'Поддержать проект',
+        footerCopy: '© Eradatum · eradatum.com/ru',
+        footerNote: 'Все права на авторские тексты и схемы защищены.',
+        // Sections
+        methodPage: {
+          title: 'Метод и источники',
+          intro: 'В работах по хронологии часто смешивают то, что прямо сказано в древнем тексте, с тем, что достроено расчётом. В проекте Eradatum эти уровни строго разделены.',
+          tiers: [
+            { name: '1. Прямой библейский текст', desc: 'Точные числа лет правления, синхронизмы, месяцы и дни по масоретскому тексту и древним свидетельствам (Септуагинта, древнелатинские рукописи).' },
+            { name: '2. Внешние первоисточники', desc: 'Вавилонские хроники (BM 21901, BM 21946), ассирийские царские надписи (RINAP), астрономические дневники (LBAT) и таблицы Паркера — Дубберстайна.' },
+            { name: '3. Календарные и расчётные модели', desc: 'Явно оговариваемые допущения: весенний (1 нисана) и осенний (1 тишри) счёт лет, учёт года воцарения и возможные соправительства.' },
+            { name: '4. Степень уверенности и открытые вопросы', desc: 'Каждый вывод получает честную метку: «Доказано», «Высоковероятно», «Вероятно / рабочая версия» или «Не установлено».' }
+          ]
+        },
+        guidesPage: {
+          title: 'PDF-пособия',
+          intro: 'Компактные PDF-пособия (15–40 страниц) со схемами высокого разрешения, сводными таблицами источников и примерами самостоятельной проверки расчётов. Распространяются через Gumroad.',
+          items: [
+            { badge: 'Скоро · Бесплатный образец (0 $)', title: 'Два календаря — один день: весенний и осенний счёт', desc: 'Как одна историческая дата даёт два разных номера царского года без ошибки переписчика.' },
+            { badge: 'Скоро · Полное пособие (19–29 $)', title: 'Царь Иоафам и синхронизмы VIII века до н. э.', desc: 'Расширенная версия разбора с обзором рукописей, ассирийских надписей и векторных схем.' }
+          ],
+          cta: 'Витрина Gumroad откроется при запуске'
+        },
+        supportPage: {
+          title: 'Поддержать исследования',
+          intro: 'Eradatum — независимый проект без рекламы, всплывающих окон и платных стен на статьи.',
+          cardTitle: 'Добровольный взнос (Ko-fi)',
+          cardText: 'Если разборы и хронологические схемы помогают вам в изучении, вы можете поддержать выпуск новых исследований и графиков разовым взносом.',
+          btn: 'Поддержать через Ko-fi (заглушка)'
+        },
+        correctionsPage: {
+          title: 'Журнал исправлений',
+          intro: 'Прозрачность метода означает открытую фиксацию всех фактических уточнений, правок в расчётах и обновлений схем.',
+          empty: 'Записей об исправлениях пока нет. Все будущие уточнения в статьях и схемах будут публиковаться здесь с указанием даты.'
+        },
+        aboutPage: {
+          title: 'О проекте Eradatum',
+          p1: 'Eradatum — независимый двуязычный проект (на русском и английском языках), посвящённый библейской хронологии, истории Древнего Ближнего Востока и проверке первоисточников.',
+          consultTitle: 'Индивидуальные платные видеоразборы',
+          consultText: 'Для исследователей, преподавателей и читателей, которым нужен подробный разбор конкретного хронологического узла или таблицы источников, предусмотрен формат платной индивидуальной видеоконсультации.',
+          contactTitle: 'Правило связи (только ошибки и деловые запросы)',
+          contactText: 'Чтобы сохранять время на исследования, личные ответы на вопросы по почте не даются. Контактный адрес предназначен строго для сообщений о фактических неточностях/опечатках (для журнала исправлений) и деловых запросов. Все сообщения о неточностях читаются и проверяются, но персональный ответ на письмо не гарантируется.'
+        }
+      }
+    };
+
+    // Bilingual Vector SVG Infographic (King Jotham: Pekah 2-20 vs Jotham 1-16 + 17-20 & Ahaz 1-4)
+    function getJothamChartSVG(lang) {
+      const isRu = lang === 'ru';
+      const title = isRu
+        ? '«Двадцатый год Иоафама» — вероятно, продолженный счёт на годы Ахаза'
+        : '“The Twentieth Year of Jotham” — Probably a Continued Count into Ahaz’s Reign';
+      const sub = isRu
+        ? 'Все годы — до н. э. Деления шкалы — весна указанного года (1 нисана).'
+        : 'All years are BCE. Scale marks indicate spring of the stated year (1 Nisan).';
+      const lblPekah = isRu ? 'Факей, царь Израиля · годы (н)' : 'Pekah, King of Israel · years (N)';
+      const lblJotham = isRu ? 'Иоафам, царь Иудеи · годы (т)' : 'Jotham, King of Judah · years (T)';
+      const lblSpan = isRu ? '16 царских лет по счёту (1-й — неполный)' : '16 regnal years counted (1st incomplete)';
+      const lblAhaz = isRu ? 'Ахаз, сын Иоафама · годы (т)' : 'Ahaz, son of Jotham · years (T)';
+      const n1 = isRu ? '1. Весна–осень 750: Иоафам воцаряется во 2-й год Факея (4 Цар. 15:32).' : '1. Spring–Autumn 750: Jotham begins ruling in Pekah’s 2nd year (2 Kings 15:32).';
+      const n2 = isRu ? '2. Весна–осень 735: Ахаз получает власть в 17-й год Факея (4 Цар. 16:1).' : '2. Spring–Autumn 735: Ahaz takes power in Pekah’s 17th year (2 Kings 16:1).';
+      const n3 = isRu ? '3. Осень 732–весна 731: Факей погибает «в 20-й год Иоафама» (4 Цар. 15:30).' : '3. Autumn 732–Spring 731: Pekah is killed “in Jotham’s 20th year” (2 Kings 15:30).';
+      const leg1 = isRu ? 'Годы Факея (тёмные: 2, 17, 20)' : 'Pekah’s years (highlighted: 2, 17, 20)';
+      const leg2 = isRu ? 'Годы 2–16 Иоафама' : 'Jotham’s years 2–16';
+      const leg3 = isRu ? 'Счёт продолжен: годы 17–20' : 'Continued count: years 17–20';
+      const leg4 = isRu ? 'Годы Ахаза (1–4)' : 'Ahaz’s years (1–4)';
+      const copy = isRu ? '© Eradatum · eradatum.com/ru' : '© Eradatum · eradatum.com';
+
+      return `
+        <svg viewBox="0 0 820 430" class="w-full h-auto block" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${title}">
+          <defs>
+            <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <rect width="8" height="8" fill="#DCE8F2"/>
+              <line x1="0" y1="0" x2="0" y2="8" stroke="#1E4D6B" stroke-width="1.5" stroke-opacity="0.45"/>
+            </pattern>
+          </defs>
+          <rect width="820" height="430" fill="#FFFFFF"/>
+
+          <!-- Title & Subtitle -->
+          <text x="24" y="34" font-family="Lora, Georgia, serif" font-size="18" font-weight="700" fill="#1E2226">${title}</text>
+          <text x="24" y="54" font-family="Inter, sans-serif" font-size="12" fill="#5A626A">${sub}</text>
+
+          <!-- Vertical Yellow Uncertainty Bands -->
+          <rect x="86" y="84" width="22" height="196" fill="#F6D57A" opacity="0.75"/>
+          <rect x="614" y="84" width="22" height="196" fill="#F6D57A" opacity="0.75"/>
+          <rect x="746" y="84" width="22" height="196" fill="#F6D57A" opacity="0.75"/>
+
+          <!-- Top Year Scale -->
+          <g font-family="Inter, sans-serif" font-size="11.5" fill="#4A525A" text-anchor="middle">
+            <text x="97" y="76">750</text>
+            <text x="273" y="76">745</text>
+            <text x="449" y="76">740</text>
+            <text x="625" y="76">735</text>
+            <text x="757" y="76">731</text>
+          </g>
+
+          <!-- Row 1: Pekah -->
+          <text x="115" y="102" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#1E2226">${lblPekah}</text>
+          <g transform="translate(52, 110)">
+            <!-- Year 1 -->
+            <rect x="0" y="0" width="35" height="30" fill="#EED1B5" stroke="#FFFFFF" stroke-width="1"/>
+            <!-- Year 2 (Highlighted) -->
+            <rect x="35" y="0" width="35" height="30" fill="#8C3B0C" stroke="#FFFFFF" stroke-width="1"/>
+            <text x="52.5" y="19" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+            <!-- Years 3 to 16 -->
+            <rect x="70" y="0" width="490" height="30" fill="#EED1B5" stroke="#FFFFFF" stroke-width="1"/>
+            <!-- Year 17 (Highlighted) -->
+            <rect x="560" y="0" width="35" height="30" fill="#8C3B0C" stroke="#FFFFFF" stroke-width="1"/>
+            <text x="577.5" y="19" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">17</text>
+            <!-- Years 18-19 -->
+            <rect x="595" y="0" width="70" height="30" fill="#EED1B5" stroke="#FFFFFF" stroke-width="1"/>
+            <!-- Year 20 (Highlighted) -->
+            <rect x="665" y="0" width="35" height="30" fill="#8C3B0C" stroke="#FFFFFF" stroke-width="1"/>
+            <text x="682.5" y="19" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">20</text>
+          </g>
+
+          <!-- Row 2: Jotham -->
+          <text x="115" y="160" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#1E2226">${lblJotham}</text>
+          <g transform="translate(69, 168)">
+            <!-- Year 1 incomplete -->
+            <rect x="0" y="0" width="35" height="30" fill="#BDD7EA" stroke="#184B6E" stroke-width="1"/>
+            <!-- Years 2-16 -->
+            <rect x="35" y="0" width="525" height="30" fill="#184B6E" stroke="#184B6E" stroke-width="1"/>
+            <text x="52" y="19" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+            <text x="542" y="19" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">16</text>
+            <!-- Years 17-20 Continued (Hatched) -->
+            <rect x="560" y="0" width="35" height="30" fill="url(#hatch)" stroke="#184B6E" stroke-width="1"/>
+            <text x="577.5" y="19" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#0D1B2A" text-anchor="middle">17</text>
+            <rect x="595" y="0" width="35" height="30" fill="url(#hatch)" stroke="#184B6E" stroke-width="1"/>
+            <text x="612.5" y="19" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#0D1B2A" text-anchor="middle">18</text>
+            <rect x="630" y="0" width="35" height="30" fill="url(#hatch)" stroke="#184B6E" stroke-width="1"/>
+            <text x="647.5" y="19" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#0D1B2A" text-anchor="middle">19</text>
+            <rect x="665" y="0" width="35" height="30" fill="url(#hatch)" stroke="#184B6E" stroke-width="1"/>
+            <text x="682.5" y="19" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#0D1B2A" text-anchor="middle">20</text>
+          </g>
+          <!-- Span label -->
+          <line x1="74" y1="210" x2="624" y2="210" stroke="#184B6E" stroke-width="1.5"/>
+          <rect x="200" y="201" width="295" height="18" fill="#FFFFFF"/>
+          <text x="347" y="214" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#184B6E" text-anchor="middle">${lblSpan}</text>
+
+          <!-- Row 3: Ahaz -->
+          <text x="115" y="238" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#1E2226">${lblAhaz}</text>
+          <g transform="translate(629, 244)">
+            <rect x="0" y="0" width="35" height="28" fill="#237A4B" stroke="#FFFFFF" stroke-width="1"/>
+            <text x="17.5" y="18" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+            <rect x="35" y="0" width="35" height="28" fill="#237A4B" stroke="#FFFFFF" stroke-width="1"/>
+            <text x="52.5" y="18" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+            <rect x="70" y="0" width="35" height="28" fill="#237A4B" stroke="#FFFFFF" stroke-width="1"/>
+            <text x="87.5" y="18" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+            <rect x="105" y="0" width="35" height="28" fill="#237A4B" stroke="#FFFFFF" stroke-width="1"/>
+            <text x="122.5" y="18" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+          </g>
+
+          <!-- Numbered Anchors -->
+          <g font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">
+            <circle cx="97" cy="288" r="10" fill="#1E2226"/><text x="97" y="292">1</text>
+            <circle cx="625" cy="288" r="10" fill="#1E2226"/><text x="625" y="292">2</text>
+            <circle cx="757" cy="288" r="10" fill="#1E2226"/><text x="757" y="292">3</text>
+          </g>
+
+          <!-- Notes -->
+          <g font-family="Inter, sans-serif" font-size="11.5" fill="#1E2226">
+            <text x="24" y="320">${n1}</text>
+            <text x="24" y="338">${n2}</text>
+            <text x="24" y="356">${n3}</text>
+          </g>
+
+          <!-- Legend -->
+          <line x1="24" y1="372" x2="796" y2="372" stroke="#DCD4C5" stroke-width="1"/>
+          <g transform="translate(24, 384)" font-family="Inter, sans-serif" font-size="10.5" fill="#4A525A">
+            <rect x="0" y="0" width="14" height="10" fill="#8C3B0C"/><text x="20" y="9">${leg1}</text>
+            <rect x="230" y="0" width="14" height="10" fill="#184B6E"/><text x="250" y="9">${leg2}</text>
+            <rect x="405" y="0" width="14" height="10" fill="url(#hatch)" stroke="#184B6E" stroke-width="0.8"/><text x="425" y="9">${leg3}</text>
+            <rect x="620" y="0" width="14" height="10" fill="#237A4B"/><text x="640" y="9">${leg4}</text>
+          </g>
+
+          <!-- Copyright Anchor -->
+          <text x="24" y="418" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="#7A828A">${copy}</text>
+        </svg>
+      `;
+    }
+
+    // Full Bilingual Jotham Article Content
+    function getJothamArticleHTML(lang) {
+      const t = I18N[lang];
+      const isRu = lang === 'ru';
+      const sizeClass = `article-size-${articleFontSize}`;
+
+      const bodyHTML = isRu ? `
+        <p class="mb-5">Библия связывает с Иоафамом, царём Иудеи, два числа, которые на первый взгляд не сходятся. Он «шестнадцать лет царствовал в Иерусалиме» (4 Цар. 15:33; 2 Пар. 27:1, 8). А тремя стихами раньше сказано, что в соседнем Израильском царстве Осия убил царя Факея и воцарился вместо него «в двадцатый год Иоафама» (4 Цар. 15:30).</p>
+        <p class="mb-8 text-inkMuted italic">Спорят два вымышленных собеседника: Юджин предлагает объяснение, Натан его проверяет. Все годы в статье — до нашей эры.</p>
+
+        <h2 class="font-serif text-2xl font-bold text-navy mt-10 mb-4 pb-2 border-b border-cardBorder">Что говорят сами числа</h2>
+        <p class="mb-4"><strong class="text-navy">Натан:</strong> Проще всего решить, что переписчик ошибся в одном из чисел.</p>
+        <p class="mb-4"><strong class="text-navy">Юджин:</strong> Проще — да. Но сначала выпишем соседние стихи — в Книгах Царств годы царей Иудеи и Израиля привязаны друг к другу:</p>
+        <ul class="list-disc pl-6 mb-5 space-y-1.5 text-ink">
+          <li>Иоафам воцарился во 2-й год Факея, царя Израиля (4 Цар. 15:32);</li>
+          <li>Иоафам царствовал 16 лет (15:33);</li>
+          <li>Ахаз, сын Иоафама, воцарился в 17-й год Факея (16:1);</li>
+          <li>Факей царствовал 20 лет (15:27), и год его гибели назван 20-м годом Иоафама (15:30).</li>
+        </ul>
+        <p class="mb-4"><strong class="text-navy">Натан:</strong> Со 2-го года Факея по 17-й — шестнадцать, если считать оба конца: 17 − 2 + 1. А Факей царствует и после этого.</p>
+        <p class="mb-4"><strong class="text-navy">Юджин:</strong> В этом и загадка: у Факея за 17-м годом идут ещё 18-й, 19-й и 20-й. Факей осаждал Иерусалим уже при Ахазе (4 Цар. 16:5; Ис. 7:1), значит, Ахаз правил ещё до гибели Факея. Если числа переданы верно, их можно согласовать: шестнадцать — срок власти Иоафама, а двадцатый — номер года по его счёту, пришедшийся уже на время Ахаза.</p>
+
+        <!-- Interactive Infographic Card -->
+        <figure class="my-8 bg-white rounded-xl border border-cardBorder p-3 sm:p-5 shadow-sm">
+          <div onclick="openLightbox()" class="cursor-zoom-in group relative" title="${t.zoomHint}">
+            ${getJothamChartSVG('ru')}
+            <div class="mt-3 flex items-center justify-between text-xs text-inkMuted border-t border-cardBorder/60 pt-2.5">
+              <span>Схема 1. Соотношение лет Факея, Иоафама и Ахаза</span>
+              <span class="inline-flex items-center gap-1 text-navy font-semibold group-hover:text-gold transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                ${t.zoomHint}
+              </span>
+            </div>
+          </div>
+        </figure>
+
+        <h2 class="font-serif text-2xl font-bold text-navy mt-10 mb-4 pb-2 border-b border-cardBorder">Проверим на датах</h2>
+        <p class="mb-4"><strong class="text-navy">Натан:</strong> Номера лет понятны. Что получается в датах?</p>
+        <p class="mb-4"><strong class="text-navy">Юджин:</strong> Даты вывел американский исследователь Роджер Янг, продолжив работу Эдвина Тиле. Он исходит из того, что в Иудее царский год начинался осенью, а в Израиле — весной; в Библии такого правила нет. У него получается так: между весной и осенью 750 года — начало правления Иоафама; между весной и осенью 735 года — власть получает Ахаз (16-й год Иоафама и 17-й Факея); с осени 732-го до весны 731-го — гибель Факея.</p>
+        <p class="mb-4"><strong class="text-navy">Натан:</strong> Так почему же двадцатый, а не девятнадцатый?</p>
+        <p class="mb-4"><strong class="text-navy">Юджин:</strong> 20-й год Факея (весна 732 – весна 731) наполовину приходится на 19-й год Иоафама, а наполовину — на 20-й (осень 732 – осень 731). Двадцатый выходит, только если Иоафам воцарился до осени 750-го, а Факей погиб после осени 732-го. Месяцев Библия не называет.</p>
+
+        <h2 class="font-serif text-2xl font-bold text-navy mt-10 mb-4 pb-2 border-b border-cardBorder">Что остаётся нерешённым</h2>
+        <p class="mb-4"><strong class="text-navy">Натан:</strong> Выходит, схема Янга трещит сразу в нескольких местах: 12-й год Ахаза (4 Цар. 17:1), два счёта лет Езекии и 20 лет самого Факея. Что остаётся от твоего ответа?</p>
+        <p class="mb-4"><strong class="text-navy">Юджин:</strong> Главное остаётся. Если число двадцать подлинное, числа Библии и осада Иерусалима позволяют понять его как год счёта Иоафама, продолженного на время Ахаза, — и Янг для этого не нужен. От Янга зависит другое: почему двадцатый год, а не девятнадцатый.</p>
+
+        <!-- Conclusion Box with Antique Gold Left Border -->
+        <div class="my-9 bg-parchmentDark/60 border-l-4 border-gold rounded-r-xl p-5 sm:p-6">
+          <h3 class="font-serif text-xl font-bold text-navy mb-2">Итог</h3>
+          <p class="mb-3">Лучше других обосновано такое объяснение: шестнадцать — срок главной власти Иоафама, а «двадцатый год Иоафама» — год его продолженного счёта, пришедшийся уже на время Ахаза (по схеме Янга — его 4-й год). Это вероятно; доказано лишь то, что числа можно согласовать, не меняя их.</p>
+          <p class="text-sm text-inkMuted">Кто, когда и почему продолжил счёт, не установлено. Не решены также 12-й год Ахаза, 20 лет Факея и два счёта лет Езекии.</p>
+        </div>
+
+        <!-- Sources -->
+        <div class="mt-10 pt-6 border-t border-cardBorder text-sm text-inkMuted space-y-1.5">
+          <h3 class="font-serif text-base font-bold text-navy mb-2">Источники</h3>
+          <p>• Цитаты из Библии — по Синодальному переводу (4 Цар. 15–18; 2 Пар. 26–27; Ис. 7:1).</p>
+          <p>• Надписи Тиглатпаласара III, издание RINAP 1 (№ 42, 49; с. 128, 131–132).</p>
+          <p>• Rodger C. Young; Leslie McFall; Edmund Parker (1968); Gershon Galil (2000); Timo Tekoniemi (2019).</p>
+          <p class="pt-3 font-semibold text-navy/80">© Eradatum · eradatum.com/ru</p>
+        </div>
+      ` : `
+        <p class="mb-5">The Bible gives two figures for Jotham, king of Judah, that seem to conflict. He “reigned sixteen years in Jerusalem” (2 Kings 15:33; 2 Chr. 27:1, 8). Yet three verses earlier we read that in the neighbouring kingdom of Israel Hoshea killed King Pekah and reigned in his place “in the twentieth year of Jotham” (2 Kings 15:30).</p>
+        <p class="mb-8 text-inkMuted italic">Two fictional speakers argue it out: Eugene puts forward an explanation, and Nathan tests it. All years in this article are BCE.</p>
+
+        <h2 class="font-serif text-2xl font-bold text-navy mt-10 mb-4 pb-2 border-b border-cardBorder">What the Numbers Say</h2>
+        <p class="mb-4"><strong class="text-navy">Nathan:</strong> The simplest answer is that a copyist got one of the numbers wrong.</p>
+        <p class="mb-4"><strong class="text-navy">Eugene:</strong> Simplest, yes. But first let’s write out the neighbouring verses — in the Books of Kings the regnal years of Judah and Israel are tied to each other:</p>
+        <ul class="list-disc pl-6 mb-5 space-y-1.5 text-ink">
+          <li>Jotham became king in the 2nd year of Pekah, king of Israel (2 Kings 15:32);</li>
+          <li>Jotham reigned 16 years (15:33);</li>
+          <li>Ahaz, Jotham’s son, became king in Pekah’s 17th year (16:1);</li>
+          <li>Pekah reigned 20 years (15:27), and the year he was killed is called Jotham’s 20th (15:30).</li>
+        </ul>
+        <p class="mb-4"><strong class="text-navy">Nathan:</strong> From Pekah’s 2nd year to his 17th is sixteen, if you count both ends: 17 − 2 + 1. Yet Pekah goes on reigning after that.</p>
+        <p class="mb-4"><strong class="text-navy">Eugene:</strong> That’s the puzzle: after his 17th year Pekah still has years 18, 19 and 20. Pekah besieged Jerusalem when Ahaz was already king (2 Kings 16:5; Isa. 7:1), so Ahaz ruled before Pekah’s death. If the numbers have come down intact, they can be reconciled: sixteen is the length of Jotham’s rule, and “twentieth” is a year in his continued count that fell in Ahaz’s time.</p>
+
+        <!-- Interactive Infographic Card -->
+        <figure class="my-8 bg-white rounded-xl border border-cardBorder p-3 sm:p-5 shadow-sm">
+          <div onclick="openLightbox()" class="cursor-zoom-in group relative" title="${t.zoomHint}">
+            ${getJothamChartSVG('en')}
+            <div class="mt-3 flex items-center justify-between text-xs text-inkMuted border-t border-cardBorder/60 pt-2.5">
+              <span>Chart 1. Regnal synchronisms of Pekah, Jotham, and Ahaz</span>
+              <span class="inline-flex items-center gap-1 text-navy font-semibold group-hover:text-gold transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                ${t.zoomHint}
+              </span>
+            </div>
+          </div>
+        </figure>
+
+        <h2 class="font-serif text-2xl font-bold text-navy mt-10 mb-4 pb-2 border-b border-cardBorder">Testing It with Dates</h2>
+        <p class="mb-4"><strong class="text-navy">Nathan:</strong> Those are the regnal-year numbers. What about actual dates?</p>
+        <p class="mb-4"><strong class="text-navy">Eugene:</strong> The American scholar Rodger Young worked them out, building on Edwin Thiele. He assumes Judah began its regnal year in autumn and Israel in spring; the Bible states no such rule. His results: spring–autumn 750 for Jotham’s start; spring–autumn 735 for Ahaz taking power (Jotham’s 16th and Pekah’s 17th); autumn 732 to spring 731 for Pekah’s death.</p>
+        <p class="mb-4"><strong class="text-navy">Nathan:</strong> So why the twentieth and not the nineteenth?</p>
+        <p class="mb-4"><strong class="text-navy">Eugene:</strong> Pekah’s 20th year (spring 732 – spring 731) falls half in Jotham’s 19th year and half in his 20th (autumn 732 – autumn 731). The twentieth comes out only if Jotham came to power before autumn 750 and Pekah died after autumn 732. The Bible names neither month.</p>
+
+        <h2 class="font-serif text-2xl font-bold text-navy mt-10 mb-4 pb-2 border-b border-cardBorder">What Remains Unsolved</h2>
+        <p class="mb-4"><strong class="text-navy">Nathan:</strong> So Young’s scheme creaks in three places: Ahaz’s 12th year (2 Kings 17:1), Hezekiah’s two counts, and Pekah’s 20 years. What’s left of your answer?</p>
+        <p class="mb-4"><strong class="text-navy">Eugene:</strong> The main point stands. If the number twenty is genuine, the Bible’s own numbers and the siege of Jerusalem allow it to be read as a year of Jotham’s count carried on into Ahaz’s time—and that doesn’t need Young. What depends on Young is why the twentieth year and not the nineteenth.</p>
+
+        <!-- Conclusion Box with Antique Gold Left Border -->
+        <div class="my-9 bg-parchmentDark/60 border-l-4 border-gold rounded-r-xl p-5 sm:p-6">
+          <h3 class="font-serif text-xl font-bold text-navy mb-2">Conclusion</h3>
+          <p class="mb-3">The best-supported explanation is that sixteen is the length of Jotham’s chief authority, and “the twentieth year of Jotham” is a year of his continued count falling in Ahaz’s time (Ahaz’s 4th year on Young’s scheme). It is probable; what is proved is only that the numbers can be reconciled without changing them.</p>
+          <p class="text-sm text-inkMuted">Who continued the count, when and why, is not established. Ahaz’s 12th year, Pekah’s 20 years, and the two counts of Hezekiah’s years also remain unsolved.</p>
+        </div>
+
+        <!-- Sources -->
+        <div class="mt-10 pt-6 border-t border-cardBorder text-sm text-inkMuted space-y-1.5">
+          <h3 class="font-serif text-base font-bold text-navy mb-2">Sources</h3>
+          <p>• Bible quotations: King James Version (2 Kings 15–18; 2 Chr. 26–27; Isa. 7:1).</p>
+          <p>• Inscriptions of Tiglath-pileser III, RINAP 1 (nos. 42, 49; pp. 128, 131–132).</p>
+          <p>• Rodger C. Young; Leslie McFall; Edmund Parker (1968); Gershon Galil (2000); Timo Tekoniemi (2019).</p>
+          <p class="pt-3 font-semibold text-navy/80">© Eradatum · eradatum.com</p>
+        </div>
+      `;
+
+      return `
+        <article class="max-w-[740px] mx-auto px-4 sm:px-6 pt-8 pb-6">
+          <!-- Top Bar: Back + Font Size Comfort Controls -->
+          <div class="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b border-cardBorder">
+            <button onclick="navigateTo('research')" class="text-sm font-medium text-navy hover:text-gold transition">
+              ${t.backToResearch}
+            </button>
+            <div class="flex items-center gap-2 text-xs text-inkMuted">
+              <span>${t.fontSizeLabel}</span>
+              <div class="inline-flex rounded-lg border border-cardBorder bg-white p-0.5">
+                <button onclick="setArticleFontSize('sm')" class="px-2.5 py-1 rounded-md font-semibold transition ${articleFontSize === 'sm' ? 'bg-navy text-goldLight' : 'text-ink hover:bg-parchment'}">A-</button>
+                <button onclick="setArticleFontSize('md')" class="px-2.5 py-1 rounded-md font-semibold transition ${articleFontSize === 'md' ? 'bg-navy text-goldLight' : 'text-ink hover:bg-parchment'}">A</button>
+                <button onclick="setArticleFontSize('lg')" class="px-2.5 py-1 rounded-md font-semibold transition ${articleFontSize === 'lg' ? 'bg-navy text-goldLight' : 'text-ink hover:bg-parchment'}">A+</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Article Header -->
+          <div class="mb-6">
+            <span class="inline-block text-xs font-semibold uppercase tracking-wider text-gold mb-2">${t.jothamCard.tag}</span>
+            <h1 class="font-serif text-3xl sm:text-4xl font-bold text-navy leading-tight">${t.jothamCard.title}</h1>
+          </div>
+
+          <!-- Embedded YouTube Placeholder -->
+          <div class="mb-8 rounded-xl overflow-hidden border border-cardBorder bg-navy text-parchment p-6 sm:p-8 text-center relative">
+            <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-gold/20 border border-gold flex items-center justify-center text-goldLight">
+              <svg class="w-7 h-7 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+            <div class="font-serif text-lg font-semibold text-goldLight">${t.videoTitle}</div>
+            <p class="text-sm text-parchment/75 max-w-md mx-auto mt-1.5">${t.videoDesc}</p>
+          </div>
+
+          <!-- Article Body -->
+          <div class="${sizeClass} text-ink">
+            ${bodyHTML}
+          </div>
+
+          <!-- Telegram Discussion Callout (No On-Site Comments) -->
+          <div class="mt-12 rounded-xl bg-navy text-parchment p-6 sm:p-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border border-gold/30">
+            <div>
+              <h3 class="font-serif text-lg font-semibold text-goldLight">${t.discussTitle}</h3>
+              <p class="text-sm text-parchment/80 mt-1">${t.discussText}</p>
+            </div>
+            <a href="${t.tgUrl}" target="_blank" rel="noopener" class="shrink-0 px-5 py-2.5 rounded-lg bg-gold text-navy font-semibold text-sm hover:bg-goldLight transition">
+              ${t.discussBtn}
+            </a>
+          </div>
+        </article>
+      `;
+    }
+
+    // Render Full-Bleed Starry Astronomical Hero Banner
+    function getHeroBannerHTML(t) {
+      return `
+        <section class="relative bg-navy text-parchment overflow-hidden border-b border-gold/30">
+          <!-- Subtle Astronomical Circles & Starry SVG Background -->
+          <svg class="absolute inset-0 w-full h-full opacity-25 pointer-events-none" viewBox="0 0 1200 360" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="600" cy="180" r="240" fill="none" stroke="#B8924A" stroke-width="1"/>
+            <circle cx="600" cy="180" r="170" fill="none" stroke="#B8924A" stroke-width="0.7" stroke-dasharray="4 6"/>
+            <circle cx="600" cy="180" r="320" fill="none" stroke="#B8924A" stroke-width="0.6" opacity="0.6"/>
+            <line x1="0" y1="180" x2="1200" y2="180" stroke="#B8924A" stroke-width="0.5" opacity="0.4"/>
+            <line x1="600" y1="0" x2="600" y2="360" stroke="#B8924A" stroke-width="0.5" opacity="0.4"/>
+            <!-- Stars -->
+            <circle cx="180" cy="70" r="1.5" fill="#D8B979"/><circle cx="240" cy="120" r="1" fill="#F6F2E9"/>
+            <circle cx="960" cy="85" r="1.8" fill="#D8B979"/><circle cx="1040" cy="145" r="1.2" fill="#F6F2E9"/>
+            <circle cx="340" cy="280" r="1.2" fill="#D8B979"/><circle cx="860" cy="270" r="1.5" fill="#D8B979"/>
+          </svg>
+          <div class="relative max-w-4xl mx-auto px-4 sm:px-6 py-16 sm:py-24 text-center">
+            <h1 class="font-serif text-4xl sm:text-6xl font-bold tracking-[0.18em] text-goldLight drop-shadow-sm">ERADATUM</h1>
+            <p class="mt-4 text-xs sm:text-sm font-semibold tracking-[0.16em] uppercase text-parchment/95">${t.heroSub}</p>
+            <p class="mt-2 font-serif italic text-sm sm:text-base text-goldLight/85">${t.heroTags}</p>
+          </div>
+        </section>
+      `;
+    }
+
+    // Main Render Function
+    function render() {
+      const t = I18N[currentLang];
+      document.documentElement.lang = currentLang;
+
+      // Update Header & Language Switcher
+      document.getElementById('brand-sub').textContent = t.brandSub;
+      const btnEn = document.getElementById('btn-lang-en');
+      const btnRu = document.getElementById('btn-lang-ru');
+      btnEn.className = `px-2.5 py-1 rounded-md transition ${currentLang === 'en' ? 'bg-gold text-navy' : 'text-parchment/80 hover:text-white'}`;
+      btnRu.className = `px-2.5 py-1 rounded-md transition ${currentLang === 'ru' ? 'bg-gold text-navy' : 'text-parchment/80 hover:text-white'}`;
+
+      // Render Desktop & Mobile Nav
+      const navHTML = t.nav.map(item => {
+        const active = (currentView === item.id) || (currentView === 'article-jotham' && item.id === 'research');
+        return `<button onclick="navigateTo('${item.id}')" class="px-3 py-2 rounded-lg text-sm font-medium transition ${active ? 'text-goldLight bg-navyLight' : 'text-parchment/85 hover:text-goldLight hover:bg-navyLight/60'}">${item.label}</button>`;
+      }).join('');
+      document.getElementById('desktop-nav').innerHTML = navHTML;
+
+      const mobileNavHTML = t.nav.map(item => {
+        const active = (currentView === item.id) || (currentView === 'article-jotham' && item.id === 'research');
+        return `<button onclick="navigateTo('${item.id}'); toggleMobileMenu(false);" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium transition ${active ? 'text-goldLight bg-navy' : 'text-parchment/85 hover:bg-navy/60'}">${item.label}</button>`;
+      }).join('');
+      document.getElementById('mobile-nav-panel').innerHTML = mobileNavHTML;
+
+      // Update Footer
+      document.getElementById('footer-tagline').textContent = t.footerTagline;
+      document.getElementById('footer-tg').href = t.tgUrl;
+      document.getElementById('footer-yt').href = t.ytUrl;
+      document.getElementById('footer-support-btn').textContent = t.footerSupport;
+      document.getElementById('footer-copy').textContent = t.footerCopy;
+      document.getElementById('footer-note').textContent = t.footerNote;
+      document.getElementById('lightbox-close-btn').textContent = t.lightboxClose;
+
+      // Render Active View
+      const main = document.getElementById('app-main');
+      if (currentView === 'research') {
+        main.innerHTML = `
+          ${getHeroBannerHTML(t)}
+          <div class="max-w-4xl mx-auto px-4 sm:px-6 pt-10">
+            <!-- Methodology Callout -->
+            <div class="bg-white rounded-xl border border-cardBorder p-6 mb-10 shadow-sm border-l-4 border-l-gold">
+              <h2 class="font-serif text-lg font-bold text-navy">${t.methodBannerTitle}</h2>
+              <p class="text-sm sm:text-base text-inkMuted mt-1.5 leading-relaxed">${t.methodBannerText}</p>
+            </div>
+
+            <!-- Featured Research Card -->
+            <h2 class="font-serif text-2xl font-bold text-navy mb-5">${t.latestHeading}</h2>
+            <div onclick="navigateTo('article-jotham')" class="cursor-pointer group bg-white rounded-xl border border-cardBorder hover:border-gold transition shadow-sm overflow-hidden">
+              <div class="p-6 sm:p-8">
+                <span class="text-xs font-semibold uppercase tracking-wider text-gold">${t.jothamCard.tag}</span>
+                <h3 class="font-serif text-2xl font-bold text-navy group-hover:text-gold transition mt-2 leading-snug">${t.jothamCard.title}</h3>
+                <p class="text-inkMuted mt-3 leading-relaxed">${t.jothamCard.excerpt}</p>
+                <div class="mt-5 pt-4 border-t border-cardBorder/70 flex flex-wrap items-center justify-between gap-2 text-sm">
+                  <span class="text-xs text-inkMuted">${t.jothamCard.meta}</span>
+                  <span class="font-semibold text-navy group-hover:text-gold transition">${t.readArticle}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (currentView === 'article-jotham') {
+        main.innerHTML = getJothamArticleHTML(currentLang);
+      } else if (currentView === 'method') {
+        const p = t.methodPage;
+        main.innerHTML = `
+          <section class="max-w-[740px] mx-auto px-4 sm:px-6 pt-10">
+            <h1 class="font-serif text-3xl font-bold text-navy mb-4">${p.title}</h1>
+            <p class="text-inkMuted leading-relaxed mb-8">${p.intro}</p>
+            <div class="space-y-4">
+              ${p.tiers.map(tier => `
+                <div class="bg-white rounded-xl border border-cardBorder p-5 shadow-sm">
+                  <h2 class="font-serif text-lg font-bold text-navy">${tier.name}</h2>
+                  <p class="text-sm sm:text-base text-inkMuted mt-1.5 leading-relaxed">${tier.desc}</p>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+        `;
+      } else if (currentView === 'guides') {
+        const p = t.guidesPage;
+        main.innerHTML = `
+          <section class="max-w-[740px] mx-auto px-4 sm:px-6 pt-10">
+            <h1 class="font-serif text-3xl font-bold text-navy mb-4">${p.title}</h1>
+            <p class="text-inkMuted leading-relaxed mb-8">${p.intro}</p>
+            <div class="space-y-5">
+              ${p.items.map(item => `
+                <div class="bg-white rounded-xl border border-cardBorder p-6 shadow-sm">
+                  <span class="inline-block text-xs font-semibold px-2.5 py-1 rounded-md bg-parchment text-gold border border-gold/30 mb-3">${item.badge}</span>
+                  <h2 class="font-serif text-xl font-bold text-navy">${item.title}</h2>
+                  <p class="text-sm sm:text-base text-inkMuted mt-2">${item.desc}</p>
+                </div>
+              `).join('')}
+            </div>
+            <div class="mt-8 text-center">
+              <span class="inline-block px-5 py-2.5 rounded-lg bg-navy text-goldLight text-sm font-semibold">${p.cta}</span>
+            </div>
+          </section>
+        `;
+      } else if (currentView === 'support') {
+        const p = t.supportPage;
+        main.innerHTML = `
+          <section class="max-w-[740px] mx-auto px-4 sm:px-6 pt-10">
+            <h1 class="font-serif text-3xl font-bold text-navy mb-4">${p.title}</h1>
+            <p class="text-inkMuted leading-relaxed mb-8">${p.intro}</p>
+            <div class="bg-white rounded-xl border border-cardBorder p-6 sm:p-8 shadow-sm text-center">
+              <h2 class="font-serif text-xl font-bold text-navy">${p.cardTitle}</h2>
+              <p class="text-inkMuted mt-2 max-w-lg mx-auto">${p.cardText}</p>
+              <button onclick="navigateTo('research')" class="mt-6 px-6 py-3 rounded-lg bg-gold text-navy font-semibold hover:bg-goldLight transition">${p.btn}</button>
+            </div>
+          </section>
+        `;
+      } else if (currentView === 'corrections') {
+        const p = t.correctionsPage;
+        main.innerHTML = `
+          <section class="max-w-[740px] mx-auto px-4 sm:px-6 pt-10">
+            <h1 class="font-serif text-3xl font-bold text-navy mb-4">${p.title}</h1>
+            <p class="text-inkMuted leading-relaxed mb-8">${p.intro}</p>
+            <div class="bg-white rounded-xl border border-cardBorder p-6 text-sm text-inkMuted italic">
+              ${p.empty}
+            </div>
+          </section>
+        `;
+      } else if (currentView === 'about') {
+        const p = t.aboutPage;
+        main.innerHTML = `
+          <section class="max-w-[740px] mx-auto px-4 sm:px-6 pt-10 space-y-6">
+            <h1 class="font-serif text-3xl font-bold text-navy">${p.title}</h1>
+            <p class="leading-relaxed">${p.p1}</p>
+            <div class="bg-white rounded-xl border border-cardBorder p-6 shadow-sm">
+              <h2 class="font-serif text-lg font-bold text-navy">${p.consultTitle}</h2>
+              <p class="text-sm sm:text-base text-inkMuted mt-2 leading-relaxed">${p.consultText}</p>
+            </div>
+            <div class="bg-parchmentDark/60 border-l-4 border-gold rounded-r-xl p-6">
+              <h2 class="font-serif text-lg font-bold text-navy">${p.contactTitle}</h2>
+              <p class="text-sm sm:text-base text-ink mt-2 leading-relaxed">${p.contactText}</p>
+            </div>
+          </section>
+        `;
+      }
+    }
+
+    // Navigation & Controls
+    function navigateTo(view) {
+      currentView = view;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      render();
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      render();
+    }
+
+    function setArticleFontSize(size) {
+      articleFontSize = size;
+      render();
+    }
+
+    function toggleMobileMenu(force) {
+      const panel = document.getElementById('mobile-nav-panel');
+      if (typeof force === 'boolean') {
+        panel.classList.toggle('hidden', !force);
+      } else {
+        panel.classList.toggle('hidden');
+      }
+    }
+
+    // Lightbox Functions
+    function openLightbox() {
+      lightboxScale = 1;
+      const modal = document.getElementById('lightbox-modal');
+      const wrap = document.getElementById('lightbox-svg-wrap');
+      const title = document.getElementById('lightbox-title');
+      title.textContent = currentLang === 'ru'
+        ? 'Схема 1 · Иоафам, Факей и Ахаз'
+        : 'Chart 1 · Jotham, Pekah, and Ahaz';
+      wrap.innerHTML = getJothamChartSVG(currentLang);
+      wrap.style.transform = 'scale(1)';
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function zoomLightbox(delta) {
+      lightboxScale = Math.min(2.2, Math.max(0.8, lightboxScale + delta));
+      document.getElementById('lightbox-svg-wrap').style.transform = `scale(${lightboxScale})`;
+    }
+
+    function resetLightboxZoom() {
+      lightboxScale = 1;
+      document.getElementById('lightbox-svg-wrap').style.transform = 'scale(1)';
+    }
+
+    // Close lightbox on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    // Initial render
+    render();
+  </script>
+</body>
+</html>
