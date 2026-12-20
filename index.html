@@ -105,55 +105,62 @@
   <!-- ===================== FOOTER (VELVET BANNER SKY) ===================== -->
   <footer class="relative velvet-sky text-parchment/85 mt-16 overflow-hidden">
     <svg class="absolute inset-0 w-full h-full pointer-events-none select-none" viewBox="0 0 1200 240" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <!-- Very subtle concentric rings (kept faint and unobtrusive) -->
+      <!-- Very subtle concentric rings -->
       <g fill="none" stroke="#D8B979" opacity="0.06">
         <circle cx="600" cy="260" r="210" stroke-width="0.6" />
         <circle cx="600" cy="260" r="320" stroke-width="0.55" />
         <circle cx="600" cy="260" r="430" stroke-width="0.5" />
       </g>
-      <!-- Faint, delicate constellations placed in peripheral clear areas -->
-      <g stroke="#D8B979" stroke-width="0.45" fill="none" opacity="0.14">
-        <polyline points="24,42 74,26 124,50 168,30" />
-        <line x1="74" y1="26" x2="96" y2="76" />
-        <polyline points="478,24 532,42 588,26 638,48 692,28" />
-        <polyline points="1032,32 1084,52 1138,28 1178,56" />
-        <line x1="1084" y1="52" x2="1108" y2="96" />
-        <polyline points="418,214 476,196 534,216 588,198" />
-        <polyline points="688,202 746,220 802,196" />
+      <!-- Real constellations: Ursa Major (left), Cassiopeia (top-center), Orion (right) -->
+      <g stroke="#D8B979" stroke-width="0.45" fill="none" opacity="0.16">
+        <!-- Ursa Major (Big Dipper) -->
+        <polyline points="34,42 72,34 106,44 136,54 142,84 192,88 204,50 136,54" />
+        <!-- Cassiopeia (W) -->
+        <polyline points="500,26 534,50 570,32 606,54 644,24" />
+        <!-- Orion -->
+        <line x1="1048" y1="36" x2="1134" y2="42" />
+        <line x1="1048" y1="36" x2="1076" y2="104" />
+        <line x1="1134" y1="42" x2="1112" y2="96" />
+        <polyline points="1076,104 1094,100 1112,96" />
+        <line x1="1076" y1="104" x2="1054" y2="174" />
+        <line x1="1112" y1="96" x2="1142" y2="168" />
+        <line x1="1054" y1="174" x2="1142" y2="168" />
       </g>
-      <!-- Subtle natural starfield -->
-      <g fill="#F6F2E9" opacity="0.24">
-        <circle cx="24" cy="42" r="0.95" />
-        <circle cx="74" cy="26" r="1.15" fill="#D8B979" />
-        <circle cx="124" cy="50" r="0.9" />
-        <circle cx="168" cy="30" r="1.0" />
-        <circle cx="96" cy="76" r="0.85" />
-        <circle cx="478" cy="24" r="0.9" />
-        <circle cx="532" cy="42" r="1.1" fill="#D8B979" />
-        <circle cx="588" cy="26" r="0.9" />
-        <circle cx="638" cy="48" r="1.0" />
-        <circle cx="692" cy="28" r="0.9" />
-        <circle cx="1032" cy="32" r="0.95" />
-        <circle cx="1084" cy="52" r="1.15" fill="#D8B979" />
-        <circle cx="1138" cy="28" r="0.95" />
-        <circle cx="1178" cy="56" r="0.9" />
-        <circle cx="1108" cy="96" r="0.85" />
-        <circle cx="418" cy="214" r="0.85" />
-        <circle cx="476" cy="196" r="1.05" fill="#D8B979" />
-        <circle cx="534" cy="216" r="0.85" />
-        <circle cx="588" cy="198" r="0.9" />
-        <circle cx="688" cy="202" r="0.85" />
-        <circle cx="746" cy="220" r="1.0" fill="#D8B979" />
-        <circle cx="802" cy="196" r="0.9" />
-        <!-- Faint scattered edge stars -->
-        <circle cx="32" cy="176" r="0.7" opacity="0.6" />
-        <circle cx="196" cy="22" r="0.65" opacity="0.55" />
-        <circle cx="348" cy="34" r="0.7" opacity="0.55" />
-        <circle cx="848" cy="28" r="0.7" opacity="0.6" />
-        <circle cx="954" cy="44" r="0.65" opacity="0.55" />
-        <circle cx="1166" cy="148" r="0.7" opacity="0.6" />
-        <circle cx="1142" cy="206" r="0.65" opacity="0.55" />
-        <circle cx="62" cy="218" r="0.65" opacity="0.5" />
+      <!-- Stars of the three constellations + faint natural background starfield -->
+      <g fill="#F6F2E9" opacity="0.28">
+        <!-- Ursa Major stars -->
+        <circle cx="34" cy="42" r="1.05" />
+        <circle cx="72" cy="34" r="1.05" />
+        <circle cx="106" cy="44" r="1.15" fill="#D8B979" />
+        <circle cx="136" cy="54" r="0.9" />
+        <circle cx="142" cy="84" r="1.0" />
+        <circle cx="192" cy="88" r="1.05" />
+        <circle cx="204" cy="50" r="1.2" fill="#D8B979" />
+        <!-- Cassiopeia stars -->
+        <circle cx="500" cy="26" r="1.0" />
+        <circle cx="534" cy="50" r="1.15" fill="#D8B979" />
+        <circle cx="570" cy="32" r="1.1" />
+        <circle cx="606" cy="54" r="1.0" />
+        <circle cx="644" cy="24" r="0.95" />
+        <!-- Orion stars -->
+        <circle cx="1048" cy="36" r="1.3" fill="#D8B979" />
+        <circle cx="1134" cy="42" r="1.1" />
+        <circle cx="1076" cy="104" r="1.05" />
+        <circle cx="1094" cy="100" r="1.1" />
+        <circle cx="1112" cy="96" r="1.05" />
+        <circle cx="1054" cy="174" r="1.0" />
+        <circle cx="1142" cy="168" r="1.25" fill="#D8B979" />
+        <!-- Faint scattered background stars -->
+        <circle cx="28" cy="172" r="0.7" opacity="0.55" />
+        <circle cx="268" cy="28" r="0.65" opacity="0.5" />
+        <circle cx="364" cy="46" r="0.7" opacity="0.5" />
+        <circle cx="748" cy="30" r="0.7" opacity="0.55" />
+        <circle cx="862" cy="42" r="0.65" opacity="0.5" />
+        <circle cx="958" cy="28" r="0.7" opacity="0.55" />
+        <circle cx="446" cy="208" r="0.65" opacity="0.5" />
+        <circle cx="714" cy="212" r="0.7" opacity="0.5" />
+        <circle cx="1174" cy="112" r="0.65" opacity="0.55" />
+        <circle cx="64" cy="216" r="0.65" opacity="0.5" />
       </g>
     </svg>
 
