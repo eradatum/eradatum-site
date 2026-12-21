@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='utf-8'?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://eradatum.com/?lang=ru</loc>
+  </url>
+  <url>
+    <loc>https://eradatum.com/?lang=ru&amp;page=method</loc>
+  </url>
+  <url>
+    <loc>https://eradatum.com/?lang=ru&amp;page=support</loc>
+  </url>
+  <url>
+    <loc>https://eradatum.com/?lang=ru&amp;page=corrections</loc>
+  </url>
+  <url>
+    <loc>https://eradatum.com/?lang=ru&amp;page=about</loc>
+  </url>
+  <url>
+    <loc>https://eradatum.com/?lang=en</loc>
+  </url>
+  <url>
+    <loc>https://eradatum.com/?lang=en&amp;page=method</loc>
+  </url>
+  <url>
+    <loc>https://eradatum.com/?lang=en&amp;page=support</loc>
+  </url>
+  <url>
+    <loc>https://eradatum.com/?lang=en&amp;page=corrections</loc>
+  </url>
+  <url>
+    <loc>https://eradatum.com/?lang=en&amp;page=about</loc>
+  </url>
+</urlset>
