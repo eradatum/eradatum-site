@@ -1,0 +1,23 @@
+User-agent: *
+Allow: /
+
+User-agent: __usage_ai-training
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
+User-agent: Google-Extended
+User-agent: GoogleOther
+User-agent: YandexAdditional
+User-agent: YandexAdditionalBot
+User-agent: Applebot-Extended
+User-agent: Meta-ExternalAgent
+User-agent: Meta-WebIndexer
+User-agent: Amazonbot
+User-agent: Amzn-SearchBot
+User-agent: DuckAssistBot
+User-agent: CCBot
+Disallow: /
+
+Sitemap: https://eradatum.com/sitemap.xml
